@@ -160,6 +160,8 @@
   form .btn { width: 100%; margin-top: 6px; }
   .form-note { text-align: center; color: var(--muted); font-size: 0.88rem; }
 
+  .cal-box { width: 100%; min-height: 620px; border-radius: var(--radius); overflow: hidden; }
+
   footer { padding: 40px 0; border-top: 1px solid rgba(255,255,255,0.06); color: var(--muted); font-size: 0.85rem; }
   footer .wrap { display: grid; gap: 14px; }
   .disclaimer { font-size: 0.8rem; opacity: 0.8; }
@@ -293,7 +295,7 @@
         <li>Resolución de todas tus dudas sobre inversión</li>
         <li>Plan de acción personalizado</li>
       </ul>
-      <a href="#reservar" class="btn">Reservar ahora</a>
+      <a href="#reservar" class="btn">Ver horarios y reservar</a>
     </div>
   </div>
 </section>
@@ -322,31 +324,9 @@
 <section id="reservar">
   <div class="wrap">
     <h2>Reserva tu sesión</h2>
-    <p class="sub">Cuéntame un poco sobre ti y te respondo para cerrar día y hora.</p>
-    <form id="booking">
-      <div>
-        <label for="nombre">Nombre</label>
-        <input id="nombre" name="nombre" required placeholder="Tu nombre">
-      </div>
-      <div>
-        <label for="nivel">¿Cuál es tu punto de partida?</label>
-        <select id="nivel" name="nivel">
-          <option>Quiero ordenar mis gastos y ahorrar</option>
-          <option>Tengo ahorros y quiero empezar a invertir</option>
-          <option>Ya invierto y quiero mejorar mi estrategia</option>
-        </select>
-      </div>
-      <div>
-        <label for="disponibilidad">Disponibilidad</label>
-        <input id="disponibilidad" name="disponibilidad" placeholder="Ej: tardes entre semana">
-      </div>
-      <div>
-        <label for="mensaje">¿Qué te gustaría conseguir?</label>
-        <textarea id="mensaje" name="mensaje" placeholder="Cuéntame brevemente tu situación y objetivos"></textarea>
-      </div>
-      <button type="submit" class="btn">Enviar solicitud</button>
-      <p class="form-note">Se abrirá tu correo con el mensaje listo. También puedes escribirme a <a href="mailto:franciscomolina3b@gmail.com">franciscomolina3b@gmail.com</a></p>
-    </form>
+    <p class="sub">Elige el día y la hora que mejor te vengan, cuéntame tu punto de partida y qué te gustaría conseguir.</p>
+    <div id="cal-inline" class="cal-box"></div>
+    <p class="form-note" style="margin-top:16px">¿No ves el calendario? <a href="https://cal.com/francisco-269-6izude/sesion-1a1" target="_blank" rel="noopener">Reserva aquí</a> o escríbeme a <a href="mailto:franciscomolina3b@gmail.com">franciscomolina3b@gmail.com</a></p>
   </div>
 </section>
 
@@ -359,18 +339,15 @@
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
-  document.getElementById('booking').addEventListener('submit', function (e) {
-    e.preventDefault();
-    const f = e.target;
-    const subject = 'Reserva sesión 1 a 1 - ' + f.nombre.value;
-    const body =
-      'Nombre: ' + f.nombre.value + '\n' +
-      'Punto de partida: ' + f.nivel.value + '\n' +
-      'Disponibilidad: ' + f.disponibilidad.value + '\n\n' +
-      f.mensaje.value;
-    window.location.href = 'mailto:franciscomolina3b@gmail.com?subject=' +
-      encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+  Cal("init", "sesion", { origin: "https://cal.com" });
+  Cal.ns.sesion("inline", {
+    elementOrSelector: "#cal-inline",
+    calLink: "francisco-269-6izude/sesion-1a1",
+    config: { layout: "month_view", theme: "dark" }
   });
+  Cal.ns.sesion("ui", { theme: "dark", hideEventTypeDetails: false, layout: "month_view",
+    cssVarsPerTheme: { dark: { "cal-brand": "#e3b448" } } });
 </script>
 </body>
 </html>
