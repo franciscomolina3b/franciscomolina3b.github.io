@@ -1,0 +1,381 @@
+/* ==========================================================================
+   Mi Cartera — Layout, Typography, Toggle Pills, SVG Pie & Drawer Card
+   ========================================================================== */
+.cartera-topbar {
+  background: linear-gradient(135deg, var(--navy-800) 0%, var(--navy-850) 54%, var(--navy-900) 100%);
+  color: var(--text-on-dark);
+}
+
+.cartera-article-main {
+  background: var(--white);
+}
+
+.cartera-canvas {
+  position: relative;
+  overflow-x: clip;
+  background: linear-gradient(180deg, #F8FBFF 0%, #FFFFFF 36%, #F7FBFF 72%, #F2F8FF 100%);
+}
+
+.cartera-article {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 64px 24px 148px;
+}
+
+.cartera-article h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.14;
+  color: var(--text-dark);
+  margin-bottom: 24px;
+}
+
+.cartera-article h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.6vw, 1.8rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+  color: var(--text-dark);
+  margin: 52px 0 18px;
+}
+
+:where(.cartera-article) p {
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: #2B3B52;
+  margin-bottom: 16px;
+}
+
+:where(.cartera-article) p strong {
+  color: var(--navy-900);
+  font-weight: 700;
+}
+
+.cartera-inline-red {
+  color: #B91C1C;
+  font-weight: 700;
+}
+
+/* Numbered Breakdown List */
+.cartera-numbered-list {
+  padding-left: 22px;
+  display: grid;
+  gap: 14px;
+  margin: 18px 0 36px;
+}
+
+.cartera-numbered-list li {
+  font-size: 1.01rem;
+  line-height: 1.7;
+  color: #2B3B52;
+  padding-left: 4px;
+}
+
+.cartera-numbered-list li::marker {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.cartera-numbered-list strong {
+  color: var(--navy-900);
+  font-weight: 700;
+}
+
+/* Centered Segmented Controls with Sliding Active Pill */
+.cartera-toggle-center {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.cartera-toggle-group {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 3px;
+  border: 1px solid #CBD5E1;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 2px 10px rgba(12, 33, 65, 0.04);
+  margin: 0 auto 22px;
+  gap: 2px;
+}
+
+.cartera-toggle-slider {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  height: calc(100% - 6px);
+  border-radius: 6px;
+  background: #0C2141;
+  box-shadow: 0 4px 12px rgba(12, 33, 65, 0.18);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), width 0.32s cubic-bezier(0.22, 1, 0.36, 1), top 0.32s cubic-bezier(0.22, 1, 0.36, 1), height 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cartera-toggle-btn {
+  position: relative;
+  z-index: 1;
+  appearance: none;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #334155;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 9px 15px;
+  cursor: pointer;
+  transition: color 0.22s ease, transform 0.16s ease;
+}
+
+.cartera-toggle-btn:hover { color: var(--navy-900); }
+.cartera-toggle-btn:active { transform: scale(0.97); }
+.cartera-toggle-btn.is-active,
+.cartera-toggle-btn.is-active:hover { color: var(--white); }
+
+/* Centered Interactive SVG Pie Chart + Hover Drawer */
+.cartera-chart-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px 0 8px;
+}
+
+.cartera-pie-svg {
+  width: 244px;
+  height: 244px;
+  display: block;
+  margin: 6px auto 18px;
+  overflow: visible;
+}
+
+.cartera-pie-slice {
+  transform-origin: 120px 120px;
+  cursor: pointer;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, filter 0.24s ease;
+}
+
+.cartera-pie-svg.has-hover .cartera-pie-slice:not(.is-hovered) {
+  opacity: 0.46;
+}
+
+.cartera-pie-svg.has-hover .cartera-pie-slice.is-hovered {
+  transform: scale(1.048);
+  filter: drop-shadow(0 10px 20px rgba(12, 33, 65, 0.16));
+}
+
+.cartera-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 16px;
+}
+
+.cartera-legend-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #334155;
+  padding: 6px 12px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.cartera-legend-entry:hover,
+.cartera-legend-entry.is-hovered {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: #D5E4F7;
+  transform: translateY(-1px);
+}
+
+.cartera-swatch {
+  display: inline-block;
+  width: 22px;
+  height: 11px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.cartera-pie-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin: 10px 0 0;
+}
+
+/* Always-Open Fixed-Size Detail Containers */
+.cartera-pie-drawer,
+.cartera-pos-drawer {
+  display: block;
+  opacity: 1;
+  width: 100%;
+  max-width: 600px;
+  margin: 14px auto 0;
+}
+
+.cartera-pos-drawer {
+  max-width: 100%;
+  margin-top: 12px;
+}
+
+.cartera-drawer-card {
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #DCEAF9;
+  border-radius: 12px;
+  padding: 16px 20px;
+  text-align: left;
+  box-shadow: 0 10px 28px rgba(12, 33, 65, 0.06);
+}
+
+.cartera-drawer-body.is-swapping {
+  animation: carteraFadeText 0.2s ease both;
+}
+
+@keyframes carteraFadeText {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+.cartera-drawer-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-bottom: 6px;
+}
+
+.cartera-drawer-head strong {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.cartera-drawer-metric {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--blue-600);
+}
+
+.cartera-drawer-metric.is-red { color: #B91C1C; }
+.cartera-drawer-metric.is-green { color: #059669; }
+
+.cartera-drawer-desc {
+  font-size: 0.89rem;
+  line-height: 1.55;
+  color: #334863;
+  margin-bottom: 10px;
+}
+
+.cartera-drawer-desc:last-child {
+  margin-bottom: 0;
+}
+
+.cartera-mini-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cartera-mini-tag {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--navy-850);
+  background: #EFF6FF;
+  border: 1px solid #D8E8FC;
+  border-radius: 999px;
+  padding: 3px 10px;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+/* CTA Strip & Disclaimer */
+.cartera-cta-strip {
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: 1px solid #E2EAF4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cartera-cta-copy strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.cartera-cta-copy span {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.cartera-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.cartera-cta-actions .btn-solid-navy {
+  background: var(--navy-850);
+  color: var(--white);
+  border-color: var(--navy-850);
+}
+
+.cartera-cta-actions .btn-solid-navy:hover {
+  background: var(--blue-600);
+  border-color: var(--blue-600);
+}
+
+.cartera-legal-note {
+  margin-top: 28px;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+  .cartera-article {
+    padding: 40px 18px 116px;
+  }
+
+  .cartera-toggle-group {
+    max-width: 100%;
+  }
+
+  .cartera-toggle-btn {
+    padding: 8px 10px;
+    font-size: 0.68rem;
+  }
+
+  .cartera-cta-strip {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

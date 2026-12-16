@@ -1,0 +1,166 @@
+/* ==========================================================================
+   Mis Redes — Canvas, Isotipo Swoosh & Instagram Orbit Hero
+   ========================================================================== */
+.page-redes {
+  background: var(--navy-950);
+  color: var(--text-on-dark);
+}
+
+.redes-canvas {
+  position: relative;
+  background: linear-gradient(180deg, var(--navy-800) 0%, var(--navy-850) 28%, var(--navy-900) 62%, var(--navy-950) 100%);
+  overflow-x: clip;
+}
+
+.redes-swoosh-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 980px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.redes-hero,
+.reels-section {
+  position: relative;
+  z-index: 2;
+}
+
+.redes-hero {
+  padding: 32px 0 56px;
+}
+
+.redes-hero-title {
+  color: var(--white);
+  font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+.redes-feature-grid {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 64px;
+  align-items: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.ig-orbit {
+  position: relative;
+  width: 248px;
+  height: 248px;
+  display: grid;
+  place-items: center;
+}
+
+.ig-orbit-photo {
+  width: 212px;
+  height: 212px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.ig-orbit-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ig-ring-white {
+  transform-origin: 130px 130px;
+  animation: igOrbitCW 14s linear infinite;
+}
+
+.ig-ring-ig {
+  transform-origin: 130px 130px;
+  animation: igOrbitCCW 18s linear infinite;
+}
+
+.ig-orbit-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--navy-850);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 26px rgba(4, 12, 26, 0.4);
+  animation: badgeFloat 4.2s ease-in-out infinite;
+}
+
+.ig-orbit-badge svg {
+  width: 26px;
+  height: 26px;
+}
+
+.redes-feature-copy h2 {
+  color: var(--white);
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.18;
+  margin-bottom: 16px;
+}
+
+.redes-feature-copy p {
+  color: var(--text-on-dark-muted);
+  font-size: 1.02rem;
+  line-height: 1.65;
+  max-width: 560px;
+}
+
+.redes-feature-copy p strong {
+  color: var(--white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ig-ring-white,
+  .ig-ring-ig,
+  .ig-orbit-badge {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .redes-feature-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    text-align: center;
+  }
+
+  .redes-hero-title {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .ig-orbit {
+    margin: 0 auto;
+  }
+
+  .redes-feature-copy p {
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .ig-orbit {
+    width: 216px;
+    height: 216px;
+  }
+
+  .ig-orbit-photo {
+    width: 184px;
+    height: 184px;
+  }
+}

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0C1B34">
+<title>Mi cartera · Francisco Molina González</title>
+<link rel="canonical" href="https://franciscomolina3b.github.io/cartera.html">
+<meta name="description" content="Cómo tengo repartida mi cartera personal: plataformas, renta variable y renta fija, fondos, mixtos defensivos y acciones.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Francisco Molina González">
+<meta property="og:title" content="Mi cartera · Francisco Molina González">
+<meta property="og:description" content="Cómo tengo repartida mi cartera personal: plataformas, renta variable y renta fija, fondos, mixtos defensivos y acciones.">
+<meta property="og:url" content="https://franciscomolina3b.github.io/cartera.html">
+<meta property="og:image" content="https://franciscomolina3b.github.io/foto.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="isotipo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base/tokens.css">
+<link rel="stylesheet" href="css/base/chrome.css">
+<link rel="stylesheet" href="css/cartera/layout.css">
+<link rel="stylesheet" href="css/cartera/tables.css">
+</head>
+<body>
+
+<div class="cartera-topbar">
+  <nav class="site-nav">
+    <div class="wrap">
+      <a href="index.html" class="brand">
+        <img src="isotipo.png" alt="Isotipo Francisco Molina González" class="brand-logo" width="144" height="144" decoding="async">
+        <span>Francisco Molina González</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html#empieza-aqui">Empieza aquí</a>
+        <a href="cartera.html" class="is-active" aria-current="page">Mi cartera</a>
+        <a href="redes.html">Mis redes</a>
+        <a href="historia.html">Mi historia</a>
+        <a href="index.html#reservar" class="btn btn-primary nav-cta">Reservar ahora</a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<main class="cartera-article-main cartera-canvas">
+  <article class="cartera-article">
+    <h1>Cómo invierto mi dinero y cómo tengo repartida mi cartera</h1>
+
+    <p>Creo en predicar con el ejemplo y hablar de dinero sin humo. Por eso comparto aquí la fotografía actual de mi cartera personal, con un capital total aproximado de <strong>~31.000 €</strong> repartidos entre <strong>MyInvestor (~26.000 €)</strong> y <strong>Trade Republic (~5.000 €)</strong>.</p>
+
+    <p>Ahora mismo mantengo una distribución del <strong>60 % en renta variable y 40 % en renta fija</strong>. Es una proporción más conservadora de lo habitual en mi caso, pero responde a un motivo práctico: <strong>pronto voy a necesitar parte del dinero</strong> y no quiero depender de la volatilidad de la bolsa a corto plazo.</p>
+
+    <h2>Dónde lo tengo invertido:</h2>
+    <ol class="cartera-numbered-list">
+      <li><strong>FONDOS DE INVERSIÓN (Núcleo y gestión activa):</strong> la base principal es el fondo indexado al <strong>MSCI World</strong>, al que <strong>aporto todos los meses</strong> de forma periódica, acompañado por <strong>Cobas</strong>, <strong>Horos</strong> y <strong>Pictet China</strong>.</li>
+      <li><strong>MIXTOS DEFENSIVOS (Estabilidad y liquidez):</strong> <strong>DNCA</strong> y <strong>Dunas</strong>, orientados a aportar estabilidad y amortiguar caídas junto al bloque de renta fija.</li>
+      <li><strong>ACCIONES INDIVIDUALES:</strong> posiciones en <strong>Berkshire Hathaway</strong>, <strong>Amper</strong> y <strong>OHL</strong>, actualmente <strong>todas en verde</strong>.</li>
+      <li><strong>REPARTO POR ENTIDAD:</strong> alrededor de <strong>~26.000 € en MyInvestor (~84 %)</strong> y <strong>~5.000 € en Trade Republic (~16 %)</strong>.</li>
+    </ol>
+
+    <div class="cartera-chart-block">
+      <div class="cartera-toggle-center">
+        <div class="cartera-toggle-group" role="tablist" aria-label="Vista del gráfico circular" data-toggle-group>
+          <span class="cartera-toggle-slider" aria-hidden="true"></span>
+          <button type="button" class="cartera-toggle-btn is-active" data-chart-mode="asignacion" role="tab" aria-selected="true">Renta variable / fija</button>
+          <button type="button" class="cartera-toggle-btn" data-chart-mode="plataformas" role="tab" aria-selected="false">Por plataforma</button>
+        </div>
+      </div>
+
+      <svg class="cartera-pie-svg" viewBox="0 0 240 240" role="img" aria-label="Distribución de la cartera" data-pie-svg>
+        <path class="cartera-pie-slice" data-slice="0" tabindex="0" fill="#0C2141" stroke="#FFFFFF" stroke-width="2.5" d="M 120 120 L 120 16 A 104 104 0 1 1 58.87 204.14 Z"/>
+        <path class="cartera-pie-slice" data-slice="1" tabindex="0" fill="#0F8CE0" stroke="#FFFFFF" stroke-width="2.5" d="M 120 120 L 58.87 204.14 A 104 104 0 0 1 120 16 Z"/>
+      </svg>
+
+      <div class="cartera-chart-legend" data-pie-legend>
+        <button type="button" class="cartera-legend-entry" data-legend-idx="0"><i class="cartera-swatch" style="background:#0C2141"></i><span>Renta variable (60 %)</span></button>
+        <button type="button" class="cartera-legend-entry" data-legend-idx="1"><i class="cartera-swatch" style="background:#0F8CE0"></i><span>Renta fija (40 %)</span></button>
+      </div>
+
+      <p class="cartera-pie-hint">Pasa el ratón o pulsa sobre un sector para cambiar el detalle.</p>
+
+      <div class="cartera-pie-drawer" data-pie-drawer aria-live="polite">
+        <div class="cartera-drawer-card" data-pie-drawer-card>
+          <div class="cartera-drawer-body" data-pie-drawer-body>
+            <div class="cartera-drawer-head">
+              <strong data-pie-drawer-title>Renta variable</strong>
+              <span class="cartera-drawer-metric" data-pie-drawer-metric>60 % · ~18.600 €</span>
+            </div>
+            <p class="cartera-drawer-desc" data-pie-drawer-desc>Motor de crecimiento a largo plazo compuesto por mi fondo indexado mensual, fondos value de convicción y acciones individuales.</p>
+            <div class="cartera-mini-tags" data-pie-drawer-tags>
+              <span class="cartera-mini-tag">MSCI World (aportación mensual)</span>
+              <span class="cartera-mini-tag">Cobas</span>
+              <span class="cartera-mini-tag">Horos</span>
+              <span class="cartera-mini-tag">Pictet China (−13 %)</span>
+              <span class="cartera-mini-tag">Berkshire Hathaway</span>
+              <span class="cartera-mini-tag">Amper</span>
+              <span class="cartera-mini-tag">OHL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2>Distribución visual de la cartera</h2>
+    <p>Además del resumen en gráfico circular, aquí tienes la comparación directa por barras con el detalle completo de cada bloque.</p>
+
+    <section class="cartera-bars-section" aria-labelledby="lbl-grafica-barras">
+      <span id="lbl-grafica-barras" class="cartera-table-label">Gráfica de distribución</span>
+      <div class="cartera-toggle-center">
+        <div class="cartera-toggle-group" role="tablist" aria-label="Vista de gráfica de barras" data-toggle-group>
+          <span class="cartera-toggle-slider" aria-hidden="true"></span>
+          <button type="button" class="cartera-toggle-btn is-active" data-bars-mode="plataformas" role="tab" aria-selected="true">Por plataforma</button>
+          <button type="button" class="cartera-toggle-btn" data-bars-mode="activos" role="tab" aria-selected="false">Por tipo de activo</button>
+          <button type="button" class="cartera-toggle-btn" data-bars-mode="bloques" role="tab" aria-selected="false">Por bloque</button>
+        </div>
+      </div>
+
+      <div class="cartera-bars-panel" data-bars-panel="plataformas">
+        <div class="cartera-bar-row">
+          <div class="cartera-bar-meta">
+            <span class="cartera-bar-title"><strong>MyInvestor</strong><span class="cartera-bar-sub">Núcleo de cartera</span></span>
+            <span class="cartera-bar-value">~26.000 € · 84 %</span>
+          </div>
+          <div class="cartera-bar-track" aria-hidden="true">
+            <span class="cartera-bar-fill cartera-bar-fill-blue" style="width: 84%"></span>
+          </div>
+          <div class="cartera-bar-drawer">
+            <div class="cartera-bar-drawer-content">
+                Concentra el grueso del patrimonio a largo plazo en fondos indexados, gestión activa y mixtos defensivos.
+                <div class="cartera-mini-tags">
+                  <span class="cartera-mini-tag">MSCI World (aportación mensual)</span>
+                  <span class="cartera-mini-tag">Cobas</span>
+                  <span class="cartera-mini-tag">Horos</span>
+                  <span class="cartera-mini-tag">Pictet China</span>
+                  <span class="cartera-mini-tag">DNCA · Dunas</span>
+                </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cartera-bar-row">
+          <div class="cartera-bar-meta">
+            <span class="cartera-bar-title"><strong>Trade Republic</strong><span class="cartera-bar-sub">Liquidez y operativa</span></span>
+            <span class="cartera-bar-value">~5.000 € · 16 %</span>
+          </div>
+          <div class="cartera-bar-track" aria-hidden="true">
+            <span class="cartera-bar-fill cartera-bar-fill-navy" style="width: 16%"></span>
+          </div>
+          <div class="cartera-bar-drawer">
+            <div class="cartera-bar-drawer-content">
+                Parte ágil del capital destinada a liquidez remunerada disponible y seguimiento de acciones individuales.
+                <div class="cartera-mini-tags">
+                  <span class="cartera-mini-tag">Liquidez</span>
+                  <span class="cartera-mini-tag">Berkshire Hathaway</span>
+                  <span class="cartera-mini-tag">Amper</span>
+                  <span class="cartera-mini-tag">OHL</span>
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cartera-bars-panel" data-bars-panel="activos" hidden>
+        <div class="cartera-bar-row">
+          <div class="cartera-bar-meta">
+            <span class="cartera-bar-title"><strong>Renta variable</strong><span class="cartera-bar-sub">Motor de crecimiento</span></span>
+            <span class="cartera-bar-value">60 % · ~18.600 €</span>
+          </div>
+          <div class="cartera-bar-track" aria-hidden="true">
+            <span class="cartera-bar-fill cartera-bar-fill-navy" style="width: 60%"></span>
+          </div>
+          <div class="cartera-bar-drawer">
+            <div class="cartera-bar-drawer-content">
+                Exposición global en bolsa para capturar crecimiento compuesto a largo plazo, con aportación periódica al MSCI World.
+                <div class="cartera-mini-tags">
+                  <span class="cartera-mini-tag">MSCI World</span>
+                  <span class="cartera-mini-tag">Cobas · Horos · Pictet China</span>
+                  <span class="cartera-mini-tag">Berkshire · Amper · OHL</span>
+                </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cartera-bar-row">
+          <div class="cartera-bar-meta">
+            <span class="cartera-bar-title"><strong>Renta fija / defensivo</strong><span class="cartera-bar-sub">Liquidez próxima</span></span>
+            <span class="cartera-bar-value">40 % · ~12.400 €</span>
+          </div>
+          <div class="cartera-bar-track" aria-hidden="true">
+            <span class="cartera-bar-fill cartera-bar-fill-blue" style="width: 40%"></span>
+          </div>
+          <div class="cartera-bar-drawer">
+            <div class="cartera-bar-drawer-content">
+                Peso elevado de forma intencionada porque pronto voy a necesitar parte del dinero y quiero protegerlo de vaivenes de mercado.
+                <div class="cartera-mini-tags">
+                  <span class="cartera-mini-tag">DNCA</span>
+                  <span class="cartera-mini-tag">Dunas</span>
+                  <span class="cartera-mini-tag">Colchón disponible</span>
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cartera-bars-panel" data-bars-panel="bloques" hidden>
+        <div class="cartera-bar-row">
+          <div class="cartera-bar-meta">
+            <span class="cartera-bar-title"><strong>Fondos</strong><span class="cartera-bar-sub">4 de 9 posiciones</span></span>
+            <span class="cartera-bar-value">4 posiciones · 44 %</span>
+          </div>
+          <div class="cartera-bar-track" aria-hidden="true">
+            <span class="cartera-bar-fill cartera-bar-fill-blue" style="width: 44%"></span>
+          </div>
+          <div class="cartera-bar-drawer">
+            <div class="cartera-bar-drawer-content">
+                Base indexada mensual combinada con tres fondos de gestión activa de convicción. Pictet China (−13 %) es la única en rojo.
+                <div class="cartera-mini-tags">
+                  <span class="cartera-mini-tag">MSCI World</span>
+                  <span class="cartera-mini-tag">Cobas</span>
+                  <span class="cartera-mini-tag">Horos</span>
+                  <span class="cartera-mini-tag">Pictet China (−13 %)</span>
+                </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cartera-bar-row">
+          <div class="cartera-bar-meta">
+            <span class="cartera-bar-title"><strong>Acciones individuales</strong><span class="cartera-bar-sub">3 de 9 posiciones · todas en verde</span></span>
+            <span class="cartera-bar-value">3 posiciones · 33 %</span>
+          </div>
+          <div class="cartera-bar-track" aria-hidden="true">
+            <span class="cartera-bar-fill cartera-bar-fill-green" style="width: 33%"></span>
+          </div>
+          <div class="cartera-bar-drawer">
+            <div class="cartera-bar-drawer-content">
+                Selección puntual de compañías mantenidas con visión de medio/largo plazo, actualmente todas en terreno positivo.
+                <div class="cartera-mini-tags">
+                  <span class="cartera-mini-tag">Berkshire Hathaway</span>
+                  <span class="cartera-mini-tag">Amper</span>
+                  <span class="cartera-mini-tag">OHL</span>
+                </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cartera-bar-row">
+          <div class="cartera-bar-meta">
+            <span class="cartera-bar-title"><strong>Mixtos defensivos</strong><span class="cartera-bar-sub">2 de 9 posiciones</span></span>
+            <span class="cartera-bar-value">2 posiciones · 22 %</span>
+          </div>
+          <div class="cartera-bar-track" aria-hidden="true">
+            <span class="cartera-bar-fill cartera-bar-fill-sky" style="width: 22%"></span>
+          </div>
+          <div class="cartera-bar-drawer">
+            <div class="cartera-bar-drawer-content">
+                Vehículos conservadores diseñados para suavizar la volatilidad global y proteger el capital necesario a corto plazo.
+                <div class="cartera-mini-tags">
+                  <span class="cartera-mini-tag">DNCA</span>
+                  <span class="cartera-mini-tag">Dunas</span>
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="cartera-table-footnote">El bloque <em>Por bloque</em> refleja la proporción sobre las 9 posiciones de la cartera.</p>
+    </section>
+
+    <h2>Distribución de capital y activos</h2>
+    <p>La mayor parte de mi inversión está concentrada en <strong>MyInvestor (~26.000 €)</strong> para los fondos de inversión y mixtos, mientras que en <strong>Trade Republic (~5.000 €)</strong> mantengo liquidez remunerada y operativa ágil. El peso del <strong>40 % en renta fija</strong> refleja que <strong>pronto voy a necesitar parte del dinero</strong>.</p>
+
+    <section class="cartera-table-section" aria-labelledby="lbl-distribucion">
+      <span id="lbl-distribucion" class="cartera-table-label">Tabla de distribución</span>
+      <div class="cartera-toggle-center">
+        <div class="cartera-toggle-group" role="tablist" aria-label="Cambiar vista de distribución" data-toggle-group>
+          <span class="cartera-toggle-slider" aria-hidden="true"></span>
+          <button type="button" class="cartera-toggle-btn is-active" data-dist-mode="plataformas" role="tab" aria-selected="true">Por plataforma</button>
+          <button type="button" class="cartera-toggle-btn" data-dist-mode="activos" role="tab" aria-selected="false">Por tipo de activo</button>
+        </div>
+      </div>
+
+      <div class="cartera-table-wrap" data-dist-panel="plataformas">
+        <table class="cartera-table">
+          <thead>
+            <tr>
+              <th>Plataforma</th>
+              <th>Función principal</th>
+              <th class="num">Capital aprox.</th>
+              <th class="num">Peso</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cartera-asset-name">MyInvestor</td>
+              <td>Fondos indexados, gestión activa y mixtos</td>
+              <td class="num"><strong>~26.000&nbsp;€</strong></td>
+              <td class="num val-blue">84&nbsp;%</td>
+            </tr>
+            <tr>
+              <td class="cartera-asset-name">Trade Republic</td>
+              <td>Liquidez y operativa complementaria</td>
+              <td class="num"><strong>~5.000&nbsp;€</strong></td>
+              <td class="num">16&nbsp;%</td>
+            </tr>
+            <tr class="cartera-row-total">
+              <td>Total aproximado</td>
+              <td>Patrimonio en plataformas</td>
+              <td class="num">~31.000&nbsp;€</td>
+              <td class="num">100&nbsp;%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cartera-table-wrap" data-dist-panel="activos" hidden>
+        <table class="cartera-table">
+          <thead>
+            <tr>
+              <th>Clase de activo</th>
+              <th>Motivo en cartera</th>
+              <th class="num">Capital aprox.</th>
+              <th class="num">Peso</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cartera-asset-name">Renta variable</td>
+              <td>Crecimiento a largo plazo (fondos y acciones)</td>
+              <td class="num"><strong>~18.600&nbsp;€</strong></td>
+              <td class="num val-blue">60&nbsp;%</td>
+            </tr>
+            <tr>
+              <td class="cartera-asset-name">Renta fija / defensivo</td>
+              <td>Colchón porque pronto necesitaré parte del dinero</td>
+              <td class="num"><strong>~12.400&nbsp;€</strong></td>
+              <td class="num">40&nbsp;%</td>
+            </tr>
+            <tr class="cartera-row-total">
+              <td>Total aproximado</td>
+              <td>Asignación global</td>
+              <td class="num">~31.000&nbsp;€</td>
+              <td class="num">100&nbsp;%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="cartera-table-footnote">Cifras aproximadas actualizadas a diciembre de 2026. El <strong>40 % en renta fija</strong> responde a necesidad prevista de liquidez a corto o medio plazo.</p>
+    </section>
+
+    <h2>Detalle de posiciones en cartera</h2>
+    <p>Mi estrategia combina <strong>aportaciones mensuales automáticas al MSCI World</strong> para no intentar adivinar el mercado, fondos value de convicción, mixtos defensivos y tres acciones puntuales que actualmente se mantienen <strong>en verde</strong>.</p>
+
+    <section class="cartera-table-section" aria-labelledby="lbl-posiciones">
+      <span id="lbl-posiciones" class="cartera-table-label">Tabla de posiciones</span>
+      <div class="cartera-toggle-center">
+        <div class="cartera-toggle-group" role="tablist" aria-label="Filtrar posiciones por categoría" data-toggle-group>
+          <span class="cartera-toggle-slider" aria-hidden="true"></span>
+          <button type="button" class="cartera-toggle-btn is-active" data-pos-filter="all" role="tab" aria-selected="true">Todas (9)</button>
+          <button type="button" class="cartera-toggle-btn" data-pos-filter="fondos" role="tab" aria-selected="false">Fondos</button>
+          <button type="button" class="cartera-toggle-btn" data-pos-filter="mixtos" role="tab" aria-selected="false">Mixtos</button>
+          <button type="button" class="cartera-toggle-btn" data-pos-filter="acciones" role="tab" aria-selected="false">Acciones</button>
+        </div>
+      </div>
+
+      <div class="cartera-table-wrap">
+        <table class="cartera-table">
+          <thead>
+            <tr>
+              <th>Posición</th>
+              <th>Categoría</th>
+              <th>Papel en cartera</th>
+              <th class="num">Estado</th>
+            </tr>
+          </thead>
+          <tbody data-pos-tbody>
+            <tr data-category="fondos" tabindex="0" data-title="MSCI World" data-badge="Aportación mensual" data-tone="blue" data-detail="Posición central de la cartera: aporto todos los meses de forma periódica para invertir de manera sistemática en renta variable global.">
+              <td class="cartera-asset-name">MSCI World</td>
+              <td>Fondo indexado</td>
+              <td>Aporto todos los meses</td>
+              <td class="num val-blue">Aportación mensual</td>
+            </tr>
+            <tr data-category="fondos" tabindex="0" data-title="Cobas" data-badge="Fondo value" data-tone="muted" data-detail="Fondo de gestión activa estilo value que complementa la base indexada buscando compañías infravaloradas a largo plazo.">
+              <td class="cartera-asset-name">Cobas</td>
+              <td>Fondo</td>
+              <td>Gestión activa value</td>
+              <td class="num val-muted">En cartera</td>
+            </tr>
+            <tr data-category="fondos" tabindex="0" data-title="Horos" data-badge="Fondo value" data-tone="muted" data-detail="Fondo de gestión activa value orientado a empresas de calidad con margen de seguridad y horizonte de varios años.">
+              <td class="cartera-asset-name">Horos</td>
+              <td>Fondo</td>
+              <td>Gestión activa value</td>
+              <td class="num val-muted">En cartera</td>
+            </tr>
+            <tr data-category="fondos" tabindex="0" data-title="Pictet China" data-badge="−13 %" data-tone="red" data-detail="Mi única posición en rojo (−13 %). Sigo confiando en la tesis a largo plazo y no vendo por una caída temporal.">
+              <td class="cartera-asset-name">Pictet China</td>
+              <td>Fondo</td>
+              <td>Convicción a largo plazo</td>
+              <td class="num val-red">−13&nbsp;%</td>
+            </tr>
+            <tr data-category="mixtos" tabindex="0" data-title="DNCA" data-badge="Mixto defensivo" data-tone="muted" data-detail="Fondo mixto defensivo pensado para aportar estabilidad, reducir la volatilidad y proteger parte del capital a corto plazo.">
+              <td class="cartera-asset-name">DNCA</td>
+              <td>Mixto defensivo</td>
+              <td>Estabilidad y control de riesgo</td>
+              <td class="num val-muted">Defensivo</td>
+            </tr>
+            <tr data-category="mixtos" tabindex="0" data-title="Dunas" data-badge="Mixto defensivo" data-tone="muted" data-detail="Fondo mixto defensivo centrado en la preservación de capital dentro del bloque del 40 % de renta fija y liquidez.">
+              <td class="cartera-asset-name">Dunas</td>
+              <td>Mixto defensivo</td>
+              <td>Preservación de capital</td>
+              <td class="num val-muted">Defensivo</td>
+            </tr>
+            <tr data-category="acciones" tabindex="0" data-title="Berkshire Hathaway" data-badge="En verde" data-tone="green" data-detail="Posición individual en positivo basada en calidad empresarial, solidez financiera y visión de largo plazo.">
+              <td class="cartera-asset-name">Berkshire Hathaway</td>
+              <td>Acción</td>
+              <td>Largo plazo</td>
+              <td class="num val-green">En verde</td>
+            </tr>
+            <tr data-category="acciones" tabindex="0" data-title="Amper" data-badge="En verde" data-tone="green" data-detail="Posición individual española actualmente en terreno positivo dentro de la parte de renta variable directa.">
+              <td class="cartera-asset-name">Amper</td>
+              <td>Acción</td>
+              <td>Posición individual</td>
+              <td class="num val-green">En verde</td>
+            </tr>
+            <tr data-category="acciones" tabindex="0" data-title="OHL" data-badge="En verde" data-tone="green" data-detail="Posición individual actualmente en positivo que acompaña a Berkshire Hathaway y Amper en el bloque de acciones.">
+              <td class="cartera-asset-name">OHL</td>
+              <td>Acción</td>
+              <td>Posición individual</td>
+              <td class="num val-green">En verde</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cartera-pos-drawer" data-pos-drawer aria-live="polite">
+        <div class="cartera-drawer-card" data-pos-drawer-card>
+          <div class="cartera-drawer-body" data-pos-drawer-body>
+            <div class="cartera-drawer-head">
+              <strong data-pos-drawer-title>MSCI World</strong>
+              <span class="cartera-drawer-metric" data-pos-drawer-badge>Aportación mensual</span>
+            </div>
+            <p class="cartera-drawer-desc" data-pos-drawer-desc>Posición central de la cartera: aporto todos los meses de forma periódica para invertir de manera sistemática en renta variable global.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="cartera-table-footnote">Pasa el ratón o toca cualquier fila para ampliar el detalle. Única posición en rojo hasta la fecha: <strong>Pictet China (−13 %)</strong>.</p>
+    </section>
+
+    <h2>Sobre mi única posición en rojo</h2>
+    <p><strong>Mi única posición en rojo es Pictet China (<span class="cartera-inline-red">−13 %</span>).</strong> Sigo confiando en ella y no vendo.</p>
+    <p>Invertir con criterio también significa aceptar que no todo va a estar en positivo al mismo tiempo, respetar el horizonte temporal de cada tesis y evitar decisiones impulsivas cuando llega una corrección.</p>
+
+    <div class="cartera-cta-strip">
+      <div class="cartera-cta-copy">
+        <strong>¿Quieres ordenar tu propia cartera o empezar desde cero?</strong>
+        <span>Lo revisamos juntos en una sesión individual 1 a 1 de 60 minutos.</span>
+      </div>
+      <div class="cartera-cta-actions">
+        <a href="index.html#reservar" class="btn btn-solid-navy">Reservar sesión 1 a 1</a>
+        <a href="historia.html" class="bento-link">Ver mi historia <span>›</span></a>
+      </div>
+    </div>
+
+    <p class="cartera-legal-note">Aviso: el detalle de esta cartera se comparte exclusivamente con fines educativos y de transparencia personal. No constituye asesoramiento financiero ni recomendación de compra o venta de ningún producto. Toda inversión conlleva riesgos, incluida la pérdida de capital.</p>
+  </article>
+  <svg class="wave-divider wave-divider-bottom" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="rgba(12, 33, 65, 0.06)" d="M0,66 C200,12 400,16 600,64 C820,114 1040,108 1260,48 C1340,26 1400,24 1440,34 L1440,120 L0,120 Z"/>
+    <path fill="rgba(15, 140, 224, 0.14)" d="M0,84 C230,28 450,112 720,68 C970,26 1180,104 1440,46 L1440,120 L0,120 Z"/>
+    <path fill="#F5F8FC" d="M0,52 C210,114 420,12 680,62 C930,110 1160,20 1440,72 L1440,120 L0,120 Z"/>
+  </svg>
+</main>
+
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-brand-link">
+        <img src="isotipo.png" alt="Isotipo Francisco Molina González" class="footer-isotipo" width="144" height="144" loading="lazy" decoding="async">
+        <span>Francisco Molina González</span>
+      </a>
+      <p class="footer-tagline">Sesiones 1 a 1 de finanzas personales e inversión</p>
+    </div>
+
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Secciones</h4>
+        <a href="index.html">Inicio</a>
+        <a href="index.html#trayectoria">Trayectoria</a>
+        <a href="index.html#empieza-aqui">Empieza aquí</a>
+        <a href="cartera.html">Mi cartera</a>
+        <a href="historia.html">Mi historia</a>
+      </div>
+      <div class="footer-col">
+        <h4>Sesión 1 a 1</h4>
+        <a href="index.html#sesion">Qué incluye</a>
+        <a href="index.html#reservar">Reservar ahora</a>
+        <a href="index.html#faq">Preguntas frecuentes</a>
+        <a href="https://cal.com/francisco-molina-gonzalez/sesion-1a1" target="_blank" rel="noopener">Calendario Cal.com</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contenido</h4>
+        <a href="redes.html">Mis redes</a>
+        <a href="https://www.instagram.com/fran.wealth/" target="_blank" rel="noopener">Instagram @fran.wealth</a>
+        <a href="https://www.instagram.com/fran.wealth/reels/" target="_blank" rel="noopener">Todos los reels</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto y legal</h4>
+        <a href="mailto:franciscomolina3b@gmail.com">Enviar email</a>
+        <a href="legal.html#aviso-legal">Aviso legal y descargo</a>
+        <a href="legal.html#privacidad">Privacidad y cookies</a>
+        <a href="legal.html#condiciones">Condiciones y cancelación 24 h</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© <span id="year">2026</span> Francisco Molina González · <a href="mailto:franciscomolina3b@gmail.com">franciscomolina3b@gmail.com</a> · <a href="https://www.instagram.com/fran.wealth/" target="_blank" rel="noopener">Instagram @fran.wealth</a> · <a href="legal.html">Información legal</a></div>
+      <div class="disclaimer">Aviso: el contenido de estas sesiones tiene carácter exclusivamente educativo e informativo y no constituye asesoramiento financiero ni recomendación personalizada de inversión. Invertir conlleva riesgos, incluida la posible pérdida del capital. Rentabilidades pasadas no garantizan rentabilidades futuras.</div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/core.js" defer></script>
+<script src="js/cartera/pie.js" defer></script>
+<script src="js/cartera/tables.js" defer></script>
+</body>
+</html>

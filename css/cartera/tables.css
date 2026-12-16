@@ -1,0 +1,290 @@
+/* ==========================================================================
+   Mi Cartera — Graphical Bar-Chart & Holdings Tables
+   ========================================================================== */
+.cartera-bars-section {
+  margin-top: 8px;
+}
+
+.cartera-bars-panel {
+  background: rgba(255, 255, 255, 0.93);
+  border: 1px solid #DCEAF9;
+  border-radius: 14px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(12, 33, 65, 0.05);
+  animation: carteraPanelIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cartera-bars-panel[hidden] {
+  display: none;
+}
+
+.cartera-bar-row {
+  width: 100%;
+  padding: 18px 24px;
+  border-radius: 0;
+  margin: 0;
+  cursor: default;
+  transition: background 0.22s ease;
+}
+
+.cartera-bar-row + .cartera-bar-row {
+  margin-top: 0;
+  border-top: 1px solid #EDF3FA;
+}
+
+.cartera-bar-row:hover {
+  background: #F4F9FF;
+}
+
+.cartera-bar-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-bottom: 8px;
+}
+
+.cartera-bar-title {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.cartera-bar-title strong {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  transition: color 0.2s ease;
+}
+
+.cartera-bar-row:hover .cartera-bar-title strong {
+  color: var(--blue-600);
+}
+
+.cartera-bar-row:hover .cartera-mini-tag {
+  background: #E2F0FE;
+  border-color: #BDD9FA;
+  color: var(--navy-900);
+}
+
+.cartera-bar-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.cartera-bar-value {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--navy-850);
+  font-variant-numeric: tabular-nums;
+}
+
+.cartera-bar-track {
+  height: 11px;
+  border-radius: 999px;
+  background: #E8F0FA;
+  overflow: hidden;
+}
+
+.cartera-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+}
+
+.cartera-bar-row:hover .cartera-bar-fill {
+  filter: brightness(1.08);
+}
+
+.cartera-bar-fill-navy { background: #0C2141; }
+.cartera-bar-fill-blue { background: #0F8CE0; }
+.cartera-bar-fill-sky { background: #3898EC; }
+.cartera-bar-fill-green { background: #059669; }
+
+.cartera-bar-drawer {
+  display: block;
+  margin-top: 10px;
+}
+
+.cartera-bar-drawer-content {
+  padding-top: 10px;
+  border-top: 1px dashed #D3E3F7;
+  font-size: 0.87rem;
+  line-height: 1.55;
+  color: #334863;
+}
+
+.cartera-bar-drawer-content .cartera-mini-tags {
+  margin-top: 8px;
+}
+
+/* Financial Tables */
+.cartera-table-section {
+  margin-top: 10px;
+}
+
+.cartera-table-label {
+  display: block;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dark);
+  margin: 14px 0 12px;
+}
+
+.cartera-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: rgba(255, 255, 255, 0.93);
+  border: 1px solid #DCEAF9;
+  border-radius: 14px;
+  padding: 4px 14px 6px;
+  box-shadow: 0 10px 30px rgba(12, 33, 65, 0.04);
+  animation: carteraPanelIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cartera-table-wrap[hidden] {
+  display: none;
+}
+
+@keyframes carteraPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes carteraRowIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cartera-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  min-width: 480px;
+}
+
+.cartera-table thead th {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #64748B;
+  text-align: left;
+  padding: 12px 12px;
+  border-bottom: 1.5px solid #CBD5E1;
+  white-space: nowrap;
+}
+
+.cartera-table thead th.num,
+.cartera-table tbody td.num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.cartera-table tbody td {
+  padding: 12px;
+  border-bottom: 1px solid #E5ECF5;
+  color: #2B3B52;
+  vertical-align: middle;
+}
+
+.cartera-table tbody tr {
+  transition: background 0.18s ease;
+}
+
+.cartera-table tbody tr[data-category] {
+  cursor: pointer;
+}
+
+.cartera-table tbody tr:hover,
+.cartera-table tbody tr.is-row-active {
+  background: #F3F8FF;
+}
+
+.cartera-table tbody tr.is-hidden {
+  display: none;
+}
+
+.cartera-table tbody tr.is-anim-in {
+  animation: carteraRowIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cartera-table tbody tr.cartera-row-total td {
+  border-top: 1.5px solid #CBD5E1;
+  border-bottom: none;
+  font-weight: 700;
+  color: var(--navy-900);
+  background: #FAFBFD;
+}
+
+.cartera-asset-name {
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.cartera-table tbody td.val-green { color: #059669; font-weight: 700; }
+.cartera-table tbody td.val-red { color: #B91C1C; font-weight: 700; }
+.cartera-table tbody td.val-blue { color: var(--blue-600); font-weight: 700; }
+.cartera-table tbody td.val-muted { color: var(--text-muted); }
+
+.cartera-table-footnote {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  margin-top: 12px;
+  margin-bottom: 0;
+  text-align: center;
+}
+
+.cartera-table-footnote strong {
+  color: var(--navy-900);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cartera-bars-panel,
+  .cartera-table-wrap,
+  .cartera-table tbody tr.is-anim-in {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .cartera-bars-panel { padding: 0; }
+  .cartera-bar-row { padding: 15px 16px; }
+  .cartera-table-wrap { padding: 4px 10px; }
+
+  .cartera-table {
+    min-width: 420px;
+    font-size: 0.84rem;
+  }
+
+  .cartera-table thead th,
+  .cartera-table tbody td {
+    padding: 10px 8px;
+  }
+}
