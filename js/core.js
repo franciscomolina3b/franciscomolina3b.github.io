@@ -1,29 +1,31 @@
 (() => {
   const applyCalTheme = () => {
-    if (window.Cal && window.Cal.ns && window.Cal.ns.sesion) {
-      window.Cal.ns.sesion('ui', {
-        theme: 'dark',
-        hideEventTypeDetails: false,
-        layout: 'month_view',
-        styles: { branding: { brandColor: '#0F8CE0' } },
-        cssVarsPerTheme: {
-          dark: {
-            'cal-brand': '#0F8CE0',
-            'cal-brand-emphasis': '#299FEF',
-            'cal-brand-text': '#FFFFFF',
-            'cal-bg': '#0C1B34',
-            'cal-bg-emphasis': '#13294B',
-            'cal-bg-subtle': '#0E2344',
-            'cal-border': '#223E6B',
-            'cal-border-subtle': '#1A335C',
-            'cal-border-emphasis': '#3878C7',
-            'cal-text': '#E6EFFA',
-            'cal-text-emphasis': '#FFFFFF',
-            'cal-text-subtle': '#9BB2D1'
+    ['sesion', 'pack'].forEach((ns) => {
+      if (window.Cal && window.Cal.ns && window.Cal.ns[ns]) {
+        window.Cal.ns[ns]('ui', {
+          theme: 'dark',
+          hideEventTypeDetails: false,
+          layout: 'month_view',
+          styles: { branding: { brandColor: '#0F8CE0' } },
+          cssVarsPerTheme: {
+            dark: {
+              'cal-brand': '#0F8CE0',
+              'cal-brand-emphasis': '#299FEF',
+              'cal-brand-text': '#FFFFFF',
+              'cal-bg': '#0C1B34',
+              'cal-bg-emphasis': '#13294B',
+              'cal-bg-subtle': '#0E2344',
+              'cal-border': '#223E6B',
+              'cal-border-subtle': '#1A335C',
+              'cal-border-emphasis': '#3878C7',
+              'cal-text': '#E6EFFA',
+              'cal-text-emphasis': '#FFFFFF',
+              'cal-text-subtle': '#9BB2D1'
+            }
           }
-        }
-      });
-    }
+        });
+      }
+    });
   };
 
   applyCalTheme();

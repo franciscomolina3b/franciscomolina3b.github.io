@@ -304,7 +304,7 @@
         <p class="session-desc"><strong>Cancelación gratuita (24 h):</strong> te devolvemos los 60 € íntegros. Con menos de 24 h no hay devolución.</p>
 
         <div class="session-links">
-          <a href="#reservar" class="session-cta session-cta-primary">Ver horarios y reservar <span>→</span></a>
+          <a href="#reservar" class="session-cta session-cta-primary" data-plan="individual">Ver horarios y reservar <span>→</span></a>
           <a href="#faq" class="session-action">Resolver dudas frecuentes <span>→</span></a>
         </div>
       </article>
@@ -344,10 +344,11 @@
         </ul>
 
         <p class="session-desc">Igual que la sesión 1 a 1, con una revisión cada 6 meses para mantener tu plan siempre al día.</p>
-        <p class="session-desc"><strong>Cancelación gratuita (24 h):</strong> reembolso íntegro de los 100 € antes de la primera cita o cambio sin coste.</p>
+        <p class="session-desc">Pagas los 100 € al reservar la primera sesión. Para la revisión de los 6 meses te envío un enlace personal, sin coste extra.</p>
+        <p class="session-desc"><strong>Cancelación gratuita (24 h):</strong> reembolso íntegro de los 100 € si cancelas la primera cita con al menos 24 h de antelación.</p>
 
         <div class="session-links">
-          <a href="#reservar" class="session-cta session-cta-secondary">Ver horarios y reservar <span>→</span></a>
+          <a href="#reservar" class="session-cta session-cta-secondary" data-plan="pack">Ver horarios y reservar <span>→</span></a>
           <a href="#faq" class="session-action">Resolver dudas frecuentes <span>→</span></a>
         </div>
       </article>
@@ -410,8 +411,19 @@
       <h2>Reserva tu sesión</h2>
       <p class="sub">Elige el día y la hora que mejor te vengan, cuéntame tu punto de partida y qué te gustaría conseguir.</p>
     </div>
-    <div id="cal-inline" class="cal-box"></div>
-    <p class="form-note">¿No ves el calendario? <a href="https://cal.com/francisco-molina-gonzalez/sesion-1a1" target="_blank" rel="noopener">Reserva aquí</a> o escríbeme a <a href="mailto:franciscomolina3b@gmail.com">franciscomolina3b@gmail.com</a></p>
+    <div class="plan-tabs" role="tablist" aria-label="Elige tu modalidad">
+      <button type="button" class="plan-tab is-active" role="tab" id="tab-individual" aria-selected="true" aria-controls="cal-inline" data-plan-tab="individual">
+        <span class="plan-tab-name">Sesión individual</span>
+        <span class="plan-tab-price">60 €</span>
+      </button>
+      <button type="button" class="plan-tab" role="tab" id="tab-pack" aria-selected="false" aria-controls="cal-inline-pack" data-plan-tab="pack">
+        <span class="plan-tab-name">Pack 2 sesiones</span>
+        <span class="plan-tab-price">100 €</span>
+      </button>
+    </div>
+    <div id="cal-inline" class="cal-box" role="tabpanel" aria-labelledby="tab-individual"></div>
+    <div id="cal-inline-pack" class="cal-box" role="tabpanel" aria-labelledby="tab-pack" hidden></div>
+    <p class="form-note">¿No ves el calendario? Reserva la <a href="https://cal.com/francisco-molina-gonzalez/sesion-1a1" target="_blank" rel="noopener">sesión individual</a> o el <a href="https://cal.com/francisco-molina-gonzalez/pack-2-sesiones" target="_blank" rel="noopener">pack de 2 sesiones</a>, o escríbeme a <a href="mailto:franciscomolina3b@gmail.com">franciscomolina3b@gmail.com</a></p>
   </div>
   <svg class="wave-divider wave-divider-bottom" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
     <path fill="rgba(255, 255, 255, 0.16)" d="M0,66 C200,12 400,16 600,64 C820,114 1040,108 1260,48 C1340,26 1400,24 1440,34 L1440,120 L0,120 Z"/>
