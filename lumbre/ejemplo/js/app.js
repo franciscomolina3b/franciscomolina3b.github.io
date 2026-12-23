@@ -81,10 +81,7 @@ function welcome() {
 let prompt0 = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt0 = e; offer(); });
 function offer() { const s = $('instala'); if (s && prompt0) s.replaceChildren(h('button', { class: 'btn', onclick: () => { prompt0.prompt(); prompt0 = null; s.replaceChildren(); } }, 'Instalar la app')); }
 function data() {
-  dialog('Tus datos', h('p', {}, 'Todo se guarda solo en este dispositivo. No se sincroniza y se pierde si borras los datos del navegador, así que guarda una copia de vez en cuando.'),
-    h('div', { class: 'stack' }, h('button', { class: 'btn main', onclick: backup }, 'Guardar una copia'), h('button', { class: 'btn', onclick: () => $('file').click() }, 'Restaurar una copia'), prompt0 && h('button', { class: 'btn', onclick: () => { prompt0.prompt(); prompt0 = null; close(); } }, 'Instalar la app')),
-    standalone ? '' : h('p', { class: 'note' }, 'Para instalarla en iPhone: abre esta página en Safari, toca Compartir y «Añadir a pantalla de inicio». La app instalada empieza vacía, así que guarda antes una copia y restáurala allí. En Android: menú de Chrome, «Instalar aplicación».'),
-    h('div', { class: 'acts' }, h('button', { class: 'btn', onclick: close }, 'Cerrar')));
+  dialog('Es un ejemplo', h('p', {}, 'Tócalo todo sin miedo: los datos son inventados y lo que cambies se borra al cerrarlo.'), prompt0 && h('div', { class: 'stack' }, h('button', { class: 'btn main', onclick: () => { prompt0.prompt(); prompt0 = null; close(); } }, 'Poner el icono')), h('div', { class: 'acts' }, h('button', { class: 'btn', onclick: close }, 'Cerrar')));
 }
 function backup() { close(); toast('El ejemplo no guarda datos'); }
 $('file').onchange = async e => {
