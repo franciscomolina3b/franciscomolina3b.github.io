@@ -1,10 +1,11 @@
 import { $, h, icon, calm, today, plural, monday, key } from './util.js';
-import { S, DEMO, clean, replace, reload, save, setOnFail, isEmpty, dayState, uid, live } from './store.js';
+import { S, DEMO, clean, replace, reload, save, setOnFail, isEmpty, dayState, uid, live, cat } from './store.js';
 import { dialog, close, toast, tips } from './ui.js';
 import { vision } from './vision.js';
 import { hoy, clock } from './hoy.js';
 import { habitos, tareas, metas, diario, saveDiary } from './cerrado.js';
 import { apuntar } from './apuntar.js';
+import { habitForm } from './forms.js';
 
 const VIEWS = { vision: ['Visión', 'flame', vision], hoy: ['Hoy', 'sun', hoy], habitos: ['Hábitos', 'bars', habitos], tareas: ['Tareas', 'list', tareas], metas: ['Metas', 'target', metas], diario: ['Diario', 'page', diario] };
 const EXTRA = ['tareas', 'metas', 'diario'];
@@ -68,12 +69,26 @@ function more() {
 }
 function welcome() {
   const picks = [['drop', 'Beber agua', 'cuerpo', 7, 8], ['weight', 'Hacer ejercicio', 'cuerpo', 3, 1], ['moon', 'Dormir 8 horas', 'cuerpo', 7, 1], ['book', 'Leer', 'mente', 5, 1], ['lotus', 'Meditar', 'mente', 5, 1], ['phone', 'Menos móvil', 'mente', 5, 1], ['coin', 'Día sin gastar', 'dinero', 4, 1], ['chat', 'Llamar a alguien', 'gente', 2, 1], ['pen', 'Escribir', 'crear', 3, 1]];
+  // Lo elegido se guarda al pulsar «Encender»; antes se puede cambiar todo
+  let mine = [];
   const go = h('button', { class: 'btn main', disabled: true, onclick: () => {
-    box.querySelectorAll('[aria-pressed=true]').forEach(b => { const p = picks[b.dataset.n]; S.habits.push({ id: uid(), icon: p[0], name: p[1], cat: p[2], goal: p[3], units: p[4], from: key(monday(new Date())), to: null }); });
-    save(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); if (view() === 'hoy') paint(true); else location.hash = 'hoy'; } }, 'Encender');
-  const box = h('div', { class: 'picks' }, picks.map((p, i) => h('button', { 'data-n': i, 'aria-pressed': 'false', onclick: e => { const b = e.currentTarget; b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); go.disabled = !box.querySelector('[aria-pressed=true]'); } }, icon(p[0]), p[1])));
-  $('view').replaceChildren(h('div', { class: 'hello' }, h('h1', {}, 'Enciende tu año'), h('p', {}, 'Cada cosa que haces alimenta el fuego. Elige con qué empiezas; luego podrás cambiarlo todo.'),
-    ios && !standalone ? h('p', { class: 'install' }, h('b', {}, 'Antes, instálala. '), 'En Safari, toca Compartir y «Añadir a pantalla de inicio», y ábrela desde ahí. Lo que marques en Safari no pasa a la app instalada.') : '', box, h('div', { class: 'acts' }, go, h('button', { class: 'btn', onclick: () => $('file').click() }, 'Restaurar una copia'), h('span', { id: 'instala' }))));
+    S.habits.push(...mine); save(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); if (view() === 'hoy') paint(true); else location.hash = 'hoy'; } }, 'Encender');
+  const toggle = (p, i) => {
+    if (mine.some(x => x.pick === i)) mine = mine.filter(x => x.pick !== i);
+    else { const x = { id: uid(), icon: p[0], name: p[1], cat: p[2], goal: p[3], units: p[4], from: key(monday(new Date())), to: null }; Object.defineProperty(x, 'pick', { value: i }); mine.push(x); }
+    show();
+  };
+  const box = h('div', { class: 'picks' }, picks.map((p, i) => h('button', { 'data-n': i, 'aria-pressed': 'false', onclick: () => toggle(p, i) }, icon(p[0]), p[1])),
+    h('button', { class: 'own', onclick: () => habitForm(null, show, x => mine.push(x)) }, icon('plus'), 'Crear el mío'));
+  const list = h('ul', { class: 'mine', 'aria-label': 'Lo que has elegido' });
+  function show() {
+    mine = mine.filter(x => !x.to); go.disabled = !mine.length;
+    box.querySelectorAll('[data-n]').forEach(b => b.setAttribute('aria-pressed', String(mine.some(x => x.pick === +b.dataset.n))));
+    list.replaceChildren(...mine.map(x => h('li', { style: { '--c': cat(x.cat).color } }, h('button', { 'aria-label': 'Cambiar ' + x.name, onclick: () => habitForm(x, show) }, icon(x.icon),
+      h('span', {}, x.name, h('small', {}, (x.goal === 7 ? 'Todos los días' : plural(x.goal, 'día', 'días') + ' por semana') + (x.units > 1 ? ', ' + x.units + ' veces al día' : ''))), h('em', {}, 'Cambiar')))));
+  }
+  $('view').replaceChildren(h('div', { class: 'hello' }, h('h1', {}, 'Enciende tu año'), h('p', {}, 'Cada cosa que haces alimenta el fuego. Elige tus hábitos o crea los tuyos. Podrás cambiarlo todo cuando quieras.'),
+    ios && !standalone ? h('p', { class: 'install' }, h('b', {}, 'Antes, instálala. '), 'En Safari, toca Compartir y «Añadir a pantalla de inicio», y ábrela desde ahí. Lo que marques en Safari no pasa a la app instalada.') : '', box, list, h('div', { class: 'acts' }, go, h('button', { class: 'btn', onclick: () => $('file').click() }, 'Restaurar una copia'), h('span', { id: 'instala' }))));
   offer();
 }
 
@@ -81,7 +96,7 @@ function welcome() {
 let prompt0 = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt0 = e; offer(); });
 function offer() { const s = $('instala'); if (s && prompt0) s.replaceChildren(h('button', { class: 'btn', onclick: () => { prompt0.prompt(); prompt0 = null; s.replaceChildren(); } }, 'Instalar la app')); }
 function data() {
-  dialog('Es un ejemplo', h('p', {}, 'Tócalo todo sin miedo: los datos son inventados y lo que cambies se borra al cerrarlo.'), prompt0 && h('div', { class: 'stack' }, h('button', { class: 'btn main', onclick: () => { prompt0.prompt(); prompt0 = null; close(); } }, 'Poner el icono')), h('div', { class: 'acts' }, h('button', { class: 'btn', onclick: close }, 'Cerrar')));
+  dialog('Es un ejemplo', h('p', {}, 'Tócalo todo sin miedo: los datos son inventados y lo que cambies se borra al cerrarlo.'), prompt0 ? h('div', { class: 'stack' }, h('button', { class: 'btn main', onclick: () => { prompt0.prompt(); prompt0 = null; close(); } }, 'Poner el icono')) : '', h('div', { class: 'acts' }, h('button', { class: 'btn', onclick: close }, 'Cerrar')));
 }
 function backup() { close(); toast('El ejemplo no guarda datos'); }
 $('file').onchange = async e => {

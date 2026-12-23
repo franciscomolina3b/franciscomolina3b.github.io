@@ -5,7 +5,7 @@ import { flip, toast } from './ui.js';
 import { taskForm } from './forms.js';
 import { dissolve, sparks } from './dust.js';
 const COMPRA = '';
-const boton = () => h('p', {}, 'Muy pronto');
+const boton = () => h('a', { class: 'btn main', href: '../app/', target: '_top' }, 'Abrir Lumbre');
 const hoja = (n, titulo, texto) => root => root.replaceChildren(h('div', { class: 'cerrado' }, h('section', { class: 'card' }, icon(n), h('h1', {}, titulo), h('p', {}, texto), boton(), h('p', { class: 'note' }, 'Esta sección viene con la app completa. En el ejemplo puedes tocar Visión, Hoy, Hábitos, Tareas y Apuntar.'))));
 const resto = (i, texto) => h('section', { class: 'card hrach', style: { '--i': i } }, h('div', { class: 'top' }, h('h2', {}, 'Y en la app')), h('p', { class: 'soft', style: { margin: '4px 0 18px', 'font-size': '16px' } }, texto), boton());
 export const metas = hoja('target', 'Metas', 'Lo que quieres conseguir este año, con su avance.');

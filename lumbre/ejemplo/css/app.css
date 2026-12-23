@@ -180,6 +180,7 @@ dialog h2{font:700 32px/1.05 var(--num);text-transform:uppercase;margin-bottom:1
 .hello{max-width:560px;margin:7vh auto 0}.hello h1{font:700 clamp(60px,16vw,104px)/.95 var(--num);text-transform:uppercase;margin-bottom:14px}.hello p{font-size:17px;color:var(--ink2);margin-bottom:22px}
 .install{padding:14px 16px;border-radius:18px;background:rgba(255,150,60,.13)}.hello .install{font-size:15px}
 .picks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}.picks button{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px 0 12px;border-radius:24px;border:1px solid var(--line);background:rgba(255,255,255,0.06);transition:.25s}
+.picks .own{border-style:dashed}.mine{list-style:none;margin:0 0 26px;padding:0}.mine:empty{display:none}.mine button{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;text-align:left;border-top:1px solid var(--line)}.mine li:first-child button{border:0}.mine .ic{flex:none;width:22px;color:var(--c)}.mine span{flex:1;min-width:0;overflow-wrap:anywhere;font-size:17px}.mine small{display:block;font-size:14px;color:var(--ink2)}.mine em{font-style:normal;font-size:14px;color:var(--wax)}
 .picks [aria-pressed=true]{background:var(--wax);color:var(--dark);box-shadow:0 0 26px rgba(255,104,28,.4)}
 
 /* Apuntar */
