@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://franciscomolina3b.github.io/sitemap.xml
+Sitemap: https://disciplinetowealth.com/sitemap.xml
